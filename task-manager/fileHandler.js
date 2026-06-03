@@ -1,19 +1,19 @@
 const fs = require("fs");
 
 function saveTasks(filePath, tasks) {
-  fs.writeFileSync(filePath, JSON.stringify(tasks, null, 2));
+    fs.writeFileSync(filePath, JSON.stringify(tasks));
+    console.log("Tasks saved successfully!");
 }
 
 function loadTasks(filePath) {
-  if (!fs.existsSync(filePath)) {
-    return [];
-  }
+    if (fs.existsSync(filePath)) {
 
-  const data = fs.readFileSync(filePath, "utf-8");
-  return JSON.parse(data);
+        const data = fs.readFileSync(filePath, "utf-8");
+        return JSON.parse(data)
+    } else {
+        console.log("File does not exist!")
+        return [];
+    }
 }
 
-module.exports = {
-  saveTasks,
-  loadTasks
-};
+module.exports = {saveTasks, loadTasks};

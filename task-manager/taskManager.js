@@ -1,15 +1,12 @@
 function addTask(tasks, task) {
-  tasks.push(task);
+	tasks.push(task);
+	console.log(`Task "${task}" added!`);
+	return tasks;
 }
 
 function listTasks(tasks) {
-  console.log("Task List:");
-  tasks.forEach((task, index) => {
-    console.log(`${index + 1}. ${task}`);
-  });
+	console.log("Current Tasks:");
+	tasks.forEach((task, index) => console.log(`${index + 1}. ${task}`));
 }
 
-module.exports = {
-  addTask,
-  listTasks
-};
+module.exports = {addTask,listTasks};
